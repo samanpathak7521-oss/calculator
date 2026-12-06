@@ -1,0 +1,6 @@
+{
+  "name": "Calibra Scientific Calculator",
+  "description": "A tactile, precision scientific and basic calculator with live expression parsing, dark/light themes, 3D keycaps, and calculation history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

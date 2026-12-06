@@ -1,0 +1,311 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-slate-100 text-slate-900 dark:bg-[#070B12] dark:text-slate-100 antialiased transition-colors duration-200;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D Keycap System */
+.keycap-3d {
+  position: relative;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 150ms ease;
+  will-change: transform, box-shadow;
+  user-select: none;
+}
+
+/* Numeric / Neutral Keycaps */
+.keycap-num {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 #cbd5e1,
+    0 6px 10px rgba(15, 23, 42, 0.08);
+}
+.keycap-num:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 5px 0 #cbd5e1,
+    0 8px 14px rgba(15, 23, 42, 0.12);
+}
+.keycap-num:active:not(:disabled),
+.keycap-num[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.08),
+    0 1px 0 #cbd5e1,
+    0 2px 4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .keycap-num {
+  background: linear-gradient(180deg, #1e293b 0%, #151e2e 100%);
+  border: 1px solid #334155;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 0 #090d16,
+    0 6px 12px rgba(0, 0, 0, 0.45);
+}
+.dark .keycap-num:hover:not(:disabled) {
+  background: linear-gradient(180deg, #263348 0%, #1a2436 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 0 #090d16,
+    0 8px 16px rgba(0, 0, 0, 0.55);
+}
+.dark .keycap-num:active:not(:disabled),
+.dark .keycap-num[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 1px 0 #090d16,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Scientific / Function Keycaps */
+.keycap-sci {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 0 #94a3b8,
+    0 6px 10px rgba(15, 23, 42, 0.07);
+}
+.keycap-sci:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef5 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #94a3b8,
+    0 8px 12px rgba(15, 23, 42, 0.1);
+}
+.keycap-sci:active:not(:disabled),
+.keycap-sci[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.1),
+    0 1px 0 #94a3b8,
+    0 2px 4px rgba(15, 23, 42, 0.07);
+}
+
+.dark .keycap-sci {
+  background: linear-gradient(180deg, #162032 0%, #0f172a 100%);
+  border: 1px solid #293548;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 0 #060a12,
+    0 6px 12px rgba(0, 0, 0, 0.45);
+}
+.dark .keycap-sci:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1d2a40 0%, #131d33 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 5px 0 #060a12,
+    0 8px 14px rgba(0, 0, 0, 0.55);
+}
+.dark .keycap-sci:active:not(:disabled),
+.dark .keycap-sci[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #060a12,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Operator Keycaps (Amber/Copper accent) */
+.keycap-op {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  border: 1px solid #d97706;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 0 #b45309,
+    0 6px 12px rgba(217, 119, 6, 0.22);
+}
+.keycap-op:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #b45309,
+    0 8px 16px rgba(217, 119, 6, 0.28);
+}
+.keycap-op:active:not(:disabled),
+.keycap-op[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(120, 53, 15, 0.25),
+    0 1px 0 #b45309,
+    0 2px 4px rgba(217, 119, 6, 0.2);
+}
+
+.dark .keycap-op {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border: 1px solid #b45309;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 0 #78350f,
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.dark .keycap-op:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 5px 0 #78350f,
+    0 8px 18px rgba(245, 158, 11, 0.2);
+}
+.dark .keycap-op:active:not(:disabled),
+.dark .keycap-op[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 1px 0 #78350f,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Primary Equals Keycap (Cobalt Blue gradient) */
+.keycap-eq {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 1px solid #1d4ed8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 0 #1e40af,
+    0 6px 14px rgba(37, 99, 235, 0.28);
+}
+.keycap-eq:hover:not(:disabled) {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 5px 0 #1e40af,
+    0 8px 18px rgba(37, 99, 235, 0.36);
+}
+.keycap-eq:active:not(:disabled),
+.keycap-eq[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(30, 58, 138, 0.3),
+    0 1px 0 #1e40af,
+    0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.dark .keycap-eq {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  border: 1px solid #1e40af;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 0 #172554,
+    0 6px 16px rgba(37, 99, 235, 0.25);
+}
+.dark .keycap-eq:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 5px 0 #172554,
+    0 8px 20px rgba(59, 130, 246, 0.32);
+}
+.dark .keycap-eq:active:not(:disabled),
+.dark .keycap-eq[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #172554,
+    0 2px 6px rgba(37, 99, 235, 0.2);
+}
+
+/* Destructive / Clear Keycap (Rose Crimson) */
+.keycap-clear {
+  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 1px solid #fda4af;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 0 #fb7185,
+    0 6px 10px rgba(225, 29, 72, 0.1);
+}
+.keycap-clear:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff5f6 0%, #fecdd3 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #fb7185,
+    0 8px 12px rgba(225, 29, 72, 0.14);
+}
+.keycap-clear:active:not(:disabled),
+.keycap-clear[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(190, 18, 60, 0.15),
+    0 1px 0 #fb7185,
+    0 2px 4px rgba(225, 29, 72, 0.1);
+}
+
+.dark .keycap-clear {
+  background: linear-gradient(180deg, #4c1d24 0%, #3b1319 100%);
+  border: 1px solid #881337;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 0 #1f080c,
+    0 6px 12px rgba(0, 0, 0, 0.45);
+}
+.dark .keycap-clear:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5c222b 0%, #48161e 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 0 #1f080c,
+    0 8px 14px rgba(0, 0, 0, 0.55);
+}
+.dark .keycap-clear:active:not(:disabled),
+.dark .keycap-clear[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #1f080c,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .keycap-3d {
+    transition: none;
+  }
+}
+
+/* Custom thin scrollbar for history tape and long expressions */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.55);
+}
